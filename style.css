@@ -1,0 +1,5 @@
+/* Very small custom stylesheet - Bootstrap does most of the styling */
+body { background-color: #f4f8f5; }
+.navbar-brand { font-weight: bold; }
+.login-card { max-width: 440px; margin: 40px auto; }
+.page-header { background-color: #198754; color: white; padding: 30px 0; }

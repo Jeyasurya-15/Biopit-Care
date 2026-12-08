@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BioPit Care - Login</title>
+  <!-- Bootstrap 5 CSS from CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar navbar-dark bg-success">
+    <div class="container">
+      <span class="navbar-brand">BioPit Care</span>
+      <a class="btn btn-outline-light btn-sm" href="about.html">About</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card shadow-sm login-card">
+      <div class="card-body p-4">
+        <h4 class="text-center mb-1">Sign In</h4>
+        <p class="text-center text-muted">Smart Bio-dosing Lid monitoring portal</p>
+
+        <!-- Error / success message appears here -->
+        <div id="message" class="alert d-none" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <!-- Role: decides how strong the password must be -->
+          <div class="mb-3">
+            <label for="role" class="form-label">Login as</label>
+            <select id="role" class="form-select">
+              <option value="household">Household User (Medium password)</option>
+              <option value="worker">Panchayat Worker (Strong password)</option>
+              <option value="admin">Administrator (Very Strong password)</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="username" class="form-label">Username</label>
+            <input type="text" id="username" class="form-control" placeholder="Enter username">
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <div class="input-group">
+              <input type="password" id="password" class="form-control" placeholder="Enter password">
+              <button type="button" id="togglePwd" class="btn btn-outline-secondary">Show</button>
+            </div>
+
+            <!-- Strength bar -->
+            <div class="progress mt-2" style="height: 8px;">
+              <div id="strengthBar" class="progress-bar" style="width: 0%"></div>
+            </div>
+            <small>Strength: <strong id="strengthText">-</strong>
+              | Required: <strong id="requiredText">Medium</strong></small>
+
+            <!-- Rules checklist -->
+            <ul id="rules" class="list-unstyled small mt-2 mb-0">
+              <li id="r-len8">&#10007; At least 8 characters</li>
+              <li id="r-lower">&#10007; A lowercase letter (a-z)</li>
+              <li id="r-upper">&#10007; An uppercase letter (A-Z)</li>
+              <li id="r-digit">&#10007; A number (0-9)</li>
+              <li id="r-special">&#10007; A special character (! @ # $ ...)</li>
+              <li id="r-len12">&#10007; At least 12 characters</li>
+            </ul>
+          </div>
+
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="remember">
+            <label class="form-check-label" for="remember">Remember my username</label>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">Login</button>
+        </form>
+
+        <hr>
+        <p class="small text-muted mb-1"><strong>Demo accounts (for evaluation):</strong></p>
+        <table class="table table-sm table-bordered small mb-0">
+          <thead><tr><th>Role</th><th>Username</th><th>Password</th></tr></thead>
+          <tbody>
+            <tr><td>Household</td><td>household1</td><td>Home@1234</td></tr>
+            <tr><td>Worker</td><td>worker1</td><td>Worker@2026</td></tr>
+            <tr><td>Admin</td><td>admin</td><td>Admin@Panchayat26</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
